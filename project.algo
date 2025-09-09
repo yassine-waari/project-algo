@@ -1,0 +1,54 @@
+ALGORITHM SentenceAnalysis
+// This algorithm reads a sentence ending with a point and calculates:
+// 1. Length of the sentence
+// 2. Number of words
+// 3. Number of vowels
+
+// Declaration of variables
+VAR
+    c : CHAR
+    length, words, vowels : INTEGER
+
+BEGIN
+    // Initialize counters
+    length := 0
+    words := 0
+    vowels := 0
+
+    // Prompt user for input
+    Write("Enter a sentence ending with a point:")
+
+    // Read the first character
+    ReadChar(c)
+
+    // Loop until the point is reached
+    WHILE c <> '.' DO
+        // Increment length counter
+        length := length + 1
+
+        // Count words (spaces separate words)
+        IF c = ' ' THEN
+            words := words + 1
+        END_IF
+
+        // Count vowels (both lowercase and uppercase)
+        IF c = 'a' OR c = 'e' OR c = 'i' OR c = 'o' OR c = 'u' OR
+           c = 'A' OR c = 'E' OR c = 'I' OR c = 'O' OR c = 'U' THEN
+            vowels := vowels + 1
+        END_IF
+
+        // Read next character
+        ReadChar(c)
+    END_WHILE
+
+    // Include last word (words are separated by spaces)
+    words := words + 1
+
+    // Include the point in the length
+    length := length + 1
+
+    // Display results
+    Write("Length of sentence: ", length)
+    Write("Number of words: ", words)
+    Write("Number of vowels: ", vowels)
+END_ALGORITHM
